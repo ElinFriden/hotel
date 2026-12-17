@@ -2,12 +2,19 @@
 
 declare(strict_types=1);
 
-// require __DIR__ . '/backend.php';
+require(__DIR__ . '/rooms.php');
+
+
 
 if (isset($_POST['username'], $_POST['transferCode'])) {
     $username = $_POST['username'];
     $code = $_POST['transferCode'];
-    echo "your username is $username and your code is $code";
+
+    if ($username === "" || $code === "") {
+        echo "Please fill in the form";
+    } else {
+        echo "your username is $username and your code is $code";
+    }
 }
 
 ?>
@@ -34,6 +41,15 @@ if (isset($_POST['username'], $_POST['transferCode'])) {
         <button class="block">Book now</button>
     </header>
     <main>
+        <section class="hotelrooms">
+            <?php
+            foreach ($rooms as $room => $data) : ?>
+                <h2> <?= $room ?> </h2>
+                <img src="<?= $data['img'] ?>" alt="<?= $data['alt'] ?>">
+                <p> <?= $data['info'] ?> </p>
+                <span> <?= $data['price'] ?></span>
+            <?php endforeach ?>
+        </section>
         <section class="formContainer">
             <form action="" method="post">
                 <label for="username">Username</label>
@@ -59,10 +75,10 @@ if (isset($_POST['username'], $_POST['transferCode'])) {
 
                     <h3>Features</h3><br>
                     <input type="checkbox" id="value1" name="value1">
-                    <label for="value1">Pool</label>
+                    <label for="value1">Pool - 1$ </label>
 
                     <input type="checkbox" id="value2" name="value2">
-                    <label for="value2">Bastu</label> <br>
+                    <label for="value2">Bastu - 2$ </label> <br>
 
                 </div>
 

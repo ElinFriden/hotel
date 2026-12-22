@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-require(__DIR__ . '/rooms.php');
+require(__DIR__ . '/src/rooms.php');
 
 
 
-if (isset($_POST['username'], $_POST['transferCode'])) {
-    $username = $_POST['username'];
-    $code = $_POST['transferCode'];
+// if (isset($_POST['username'], $_POST['transferCode'])) {
+//     $username = $_POST['username'];
+//     $code = $_POST['transferCode'];
 
-    if ($username === "" || $code === "") {
-        echo "Please fill in the form";
-    } else {
-        echo "your username is $username and your code is $code";
-    }
-}
+//     if ($username === "" || $code === "") {
+//         echo "Please fill in the form";
+//     } else {
+//         echo "your username is $username and your code is $code";
+//     }
+// }
 
 ?>
 
@@ -26,7 +26,7 @@ if (isset($_POST['username'], $_POST['transferCode'])) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
-    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="public/assets/styles.css">
 </head>
 
 <body>
@@ -53,7 +53,7 @@ if (isset($_POST['username'], $_POST['transferCode'])) {
             <?php endforeach ?>
         </section>
         <section class="formContainer">
-            <form action="formhandler.php" method="post">
+            <form action="src/booking.php" method="post">
                 <h2>Make your reservation</h2>
                 <p><span class="required">* required field</span></p>
                 <label for="username">Username</label>
